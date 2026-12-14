@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "0.13.0"
+  version: "1.0.0"
 
 package:
   name: caio
@@ -9,10 +9,10 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/c/caio/caio-${{ version }}.tar.gz
-  sha256: d8a1a8ac443eea73cf06f7530f92673c55561f16ab0a2c187d4d9f6780d2eb98
+  sha256: 73c0f37b67fd058ecbe46b981177eda48f76c28b98501aae6fb3390b2bc3f815
 
 build:
-  number: 1
+  number: 0
   script:
     - ${{ PYTHON }} -m pip install . -vv
 
