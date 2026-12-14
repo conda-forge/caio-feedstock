@@ -1,9 +1,0 @@
-# caio's linux_uring extension unconditionally includes linux/io_uring.h and
-# needs ~5.6-era symbols (e.g. IORING_OP_READ, IORING_FEAT_SINGLE_MMAP).
-# c.f. https://github.com/mosquito/caio/blob/0.13.0/caio/linux_uring.c
-# The glibc 2.17 sysroots lack them (no header on x86_64, an incomplete
-# kernel-headers 4.18 backport on aarch64), while the glibc 2.28
-# (AlmaLinux 8) kernel-headers carry the full RHEL io_uring backport on both.
-c_stdlib_version:
-  - if: linux
-    then: "2.28"
