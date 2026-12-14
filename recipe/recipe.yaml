@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "0.13.0"
+  version: "1.0.0"
 
 package:
   name: caio
@@ -9,17 +9,20 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/c/caio/caio-${{ version }}.tar.gz
-  sha256: d8a1a8ac443eea73cf06f7530f92673c55561f16ab0a2c187d4d9f6780d2eb98
+  sha256: 73c0f37b67fd058ecbe46b981177eda48f76c28b98501aae6fb3390b2bc3f815
 
 build:
-  number: 1
+  number: 0
   script:
+    - cargo-bundle-licenses --format yaml --output THIRDPARTY.yml
     - ${{ PYTHON }} -m pip install . -vv
 
 requirements:
   build:
     - ${{ compiler("c") }}
     - ${{ stdlib("c") }}
+    - ${{ compiler("rust") }}
+    - cargo-bundle-licenses
     - if: build_platform != target_platform
       then:
         - cross-python_${{ target_platform }}
@@ -27,7 +30,7 @@ requirements:
   host:
     - pip
     - python
-    - setuptools >=77
+    - maturin >=1.12,<2
   run:
     - python
 
@@ -40,7 +43,9 @@ tests:
 about:
   summary: Asynchronous file IO for Linux Posix and Windows.
   license: Apache-2.0
-  license_file: COPYING
+  license_file:
+    - COPYING
+    - THIRDPARTY.yml
   homepage: https://github.com/mosquito/caio
   repository: https://github.com/mosquito/caio
 
