@@ -8,7 +8,7 @@ package:
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/c/caio/caio-${{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/c/caio/caio-${{ version }}.tar.gz
   sha256: c0558db1fc889a915e7d1082700e2df8716daec67f5dfa3d3fd56a8cb746f50d
 
 build:
