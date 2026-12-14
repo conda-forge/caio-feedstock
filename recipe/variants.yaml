@@ -1,13 +1,9 @@
-# caio's linux_uring extension unconditionally includes io_uring kernel
-# headers (UAPI, needs >= 5.6 features).
-# c.f. https://github.com/mosquito/caio/blob/0.10.2/caio/linux_uring.c
-# linux-64: glibc 2.28 sysroot ships AlmaLinux 8 kernel-headers 4.18 which
-#   carry the RHEL io_uring backport (all required symbols verified).
-# aarch64: the 4.18 aarch64 backport is incomplete (no IORING_OP_ASYNC_CANCEL,
-#   IORING_REGISTER_EVENTFD_ASYNC, IORING_FEAT_SINGLE_MMAP), so use
-#   glibc 2.34 (mainline kernel-headers 5.14).
+# caio's linux_uring extension unconditionally includes linux/io_uring.h and
+# needs ~5.6-era symbols (e.g. IORING_OP_READ, IORING_FEAT_SINGLE_MMAP).
+# c.f. https://github.com/mosquito/caio/blob/0.13.0/caio/linux_uring.c
+# The glibc 2.17 sysroots lack them (no header on x86_64, an incomplete
+# kernel-headers 4.18 backport on aarch64), while the glibc 2.28
+# (AlmaLinux 8) kernel-headers carry the full RHEL io_uring backport on both.
 c_stdlib_version:
-  - if: linux and x86_64
+  - if: linux
     then: "2.28"
-  - if: linux and aarch64
-    then: "2.34"
