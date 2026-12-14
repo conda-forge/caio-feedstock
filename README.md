@@ -7,7 +7,7 @@ Home: https://github.com/mosquito/caio
 
 Package license: Apache-2.0
 
-Summary: Asynchronous file IO for Linux Posix and Windows.
+Summary: Asynchronous file IO for Linux, macOS or Windows.
 
 Development: https://github.com/mosquito/caio
 
