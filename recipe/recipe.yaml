@@ -30,7 +30,7 @@ requirements:
   host:
     - pip
     - python
-    - maturin >=1.22,<2
+    - maturin >=1.12,<2
   run:
     - python
 
