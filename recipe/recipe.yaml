@@ -1,15 +1,15 @@
 schema_version: 1
 
 context:
-  version: "0.12.10"
+  version: "0.12.12"
 
 package:
   name: caio
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/c/caio/caio-${{ version }}.tar.gz
-  sha256: 5cecc44c04d5c6291d98b61bdba999f49a7e58dff2d782b4bb0642dc6f7ecf58
+  url: https://files.pythonhosted.org/packages/source/c/caio/caio-${{ version }}.tar.gz
+  sha256: c0558db1fc889a915e7d1082700e2df8716daec67f5dfa3d3fd56a8cb746f50d
 
 build:
   number: 0
