@@ -38,6 +38,10 @@ tests:
   - python:
       imports:
         - caio
+        # caio falls back to pure Python if the Rust extension fails to import,
+        # so import the extension and a backend that needs it explicitly.
+        - caio._native
+        - caio.thread_aio
       pip_check: true
 
 about:
